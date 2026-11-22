@@ -8,11 +8,17 @@
 :root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --muted:#5f6368; --line:#e5e7eb; --link:#2563eb; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0b0d12; --fg:#f3f4f6; --muted:#9ca3af; --line:#2a2f3a; --link:#93c5fd; } }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif; }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif; overflow-wrap: break-word; }
+:lang(zh-Hant) { font-family: -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif; }
+:lang(ja) { font-family: -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif; }
+:lang(ko) { font-family: -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; }
 main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
 h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .25rem; }
 h2 { font-size: 1.25rem; margin: 2.5rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 1.75rem 0 .25rem; }
 p { margin: .75rem 0; }
+ul, ol { margin: .75rem 0; padding-left: 1.4rem; }
+li { margin: .4rem 0; }
 .muted { color: var(--muted); font-size: .9rem; }
 nav { margin: 1rem 0 0; font-size: .95rem; line-height: 2; }
 nav a { margin-right: .9rem; white-space: nowrap; }
@@ -22,43 +28,337 @@ a { color: var(--link); }
 <body>
 <main>
 <h1>Drift: Privacy Policy</h1>
-<p class="muted">Effective 2026-11-19. Contact: <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
-<nav><a href="#en">English</a><a href="#zh-hans">简体中文</a><a href="#zh-hant">繁體中文</a></nav>
+<p class="muted">Effective 2026-11-23. Contact: <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
+<nav><a href="#en" lang="en">English</a><a href="#zh-hans" lang="zh-Hans">简体中文</a><a href="#zh-hant" lang="zh-Hant">繁體中文</a><a href="#ja" lang="ja">日本語</a><a href="#ko" lang="ko">한국어</a><a href="#de" lang="de">Deutsch</a><a href="#fr" lang="fr">Français</a><a href="#es" lang="es">Español</a><a href="#pt-br" lang="pt-BR">Português (Brasil)</a><a href="#it" lang="it">Italiano</a><a href="#ru" lang="ru">Русский</a></nav>
 
 <section id="en" lang="en">
 <h2>Privacy Policy · English</h2>
+<p class="muted">Effective 2026-11-23</p>
 <p>Drift moves files and clipboard content between your own devices on the same local network. It does not collect, transmit or share any personal data with the developer or with anyone else. There is no account, no analytics, no advertising, and no server: the developer never receives anything you send.</p>
-<p>When you send a file or clipboard content, it goes directly from one of your devices to another device that you paired yourself, over your local network. Every connection is encrypted with TLS, and both sides check each other's certificate. Nothing passes through the internet or any third-party service.</p>
+<h3>How your content travels</h3>
+<p>When you send a file, clipboard content or your pet, it goes directly from one of your devices to another device that you paired yourself, over your local network. Every connection is encrypted with TLS, and both sides check each other's certificate. Nothing passes through the internet or any third-party service.</p>
 <p>To let your devices find each other, Drift announces itself on the local network with its device name. Only devices you have paired can connect and exchange content.</p>
-<p>On Android, Drift reads the clipboard only while the app is open or when you tap Send Clipboard. Content that the system marks as sensitive, such as a password, is not sent. Clipboard content you receive is placed on this device's clipboard and is never written to storage by Drift. The list of recent transfers is kept in memory only and shows a short preview, never the clipboard text itself.</p>
-<p>Files you receive are saved to the Drift folder in Downloads on this device. Drift also stores, only on this device, its own identity certificate, the list of devices you paired, your settings and your pet's progress.</p>
-<p>Permissions: network and Wi-Fi multicast access are used only for finding and talking to your devices on the local network. Notifications tell you about transfers. A foreground service keeps Drift connected so it can receive while it is in the background.</p>
-<p>Unpairing a device stops it from connecting. Deleting the app removes all of its data from this device; files you received stay in Downloads until you delete them.</p>
+<h3>What stays on your device</h3>
+<p>Drift stores, only on the device: its own identity certificate, the list of devices you paired, your settings, and your pet's progress (its name, level and counters such as snacks; never file names or clipboard content). When you send your pet to another of your devices, its progress moves to that device.</p>
+<p>The list of recent transfers is kept in memory only, unless you turn on Keep Transfer History on This Device; even then it keeps only short previews. Clipboard content you receive is placed on the clipboard and is never written to storage by Drift. Content that a password manager or the system marks as concealed or sensitive, such as a password, is never sent.</p>
+<h3>iPhone, iPad and Mac</h3>
+<ul>
+<li>Clipboard on iPhone and iPad: Drift reads the clipboard only while it is open, and only when the clipboard has new content (if Send New Copies When Drift Opens is on) or when you tap the Paste button. Never in the background.</li>
+<li>Clipboard on the Mac: while clipboard sync is on, Drift checks the clipboard for new text or images and sends them to your paired devices.</li>
+<li>Received files are saved in the Files app under On My iPhone (or iPad) › Drift, and on the Mac in Downloads › Drift.</li>
+<li>Permissions: Local Network, to find and connect to your devices. Notifications (optional), to tell you when something arrives; they never show clipboard text. On the Mac, access to Downloads and to folders you choose for Folder Sync.</li>
+<li>Purchases: Drift Pro is bought through Apple. Apple handles the payment; Drift only learns whether Pro is unlocked and never sees your payment details.</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Drift reads the clipboard only while the app is open or when you tap Send Clipboard.</li>
+<li>Received files are saved to the Drift folder in Downloads.</li>
+<li>Permissions: network and Wi-Fi multicast access are used only for finding and talking to your devices on the local network. Notifications tell you about transfers. A foreground service keeps Drift connected so it can receive while it is in the background.</li>
+</ul>
+<h3>Your choices</h3>
+<p>Unpairing a device stops it from connecting. Deleting the app removes all of its data from that device; files you received stay where they were saved until you delete them.</p>
+<p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
 <p>Questions: <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
 </section>
 
 <section id="zh-hans" lang="zh-Hans">
 <h2>隐私政策 · 简体中文</h2>
+<p class="muted">生效日期：2026-11-23</p>
 <p>Drift 在同一局域网内你自己的设备之间传文件和剪切板。它不收集、不传输、不分享任何个人数据，开发者和任何其他人都拿不到。没有账号，没有统计分析，没有广告，也没有服务器：你发送的任何内容开发者都收不到。</p>
-<p>你发送的文件或剪切板内容，经局域网直接从你的一台设备送到你亲自配对过的另一台设备。每条连接都用 TLS 加密，双方互相校验证书。不经过互联网，也不经过任何第三方服务。</p>
+<h3>内容怎么传</h3>
+<p>你发送的文件、剪切板内容或宠物，经局域网直接从你的一台设备送到你亲自配对过的另一台设备。每条连接都用 TLS 加密，双方互相校验证书。不经过互联网，也不经过任何第三方服务。</p>
 <p>为了让你的设备互相找到，Drift 会在局域网里用设备名广播自己。只有你配对过的设备才能连接、收发内容。</p>
-<p>在 Android 上，Drift 只在 App 打开时、或你点「发送剪切板」时读取剪切板。系统标记为敏感的内容（如密码）不会发出。收到的剪切板内容放进本机剪切板，Drift 不会把它写入存储。「最近」列表只保存在内存里，只显示简短预览，从不保存剪切板原文。</p>
-<p>收到的文件保存在本机「下载」里的 Drift 文件夹。Drift 还会在本机保存自己的身份证书、你配对过的设备列表、设置和宠物的养成进度，这些都只在这台设备上。</p>
-<p>权限说明：网络与 Wi-Fi 组播权限只用于在局域网里发现你的设备并与之通信；通知用于告诉你收发情况；前台服务让 Drift 在后台也保持连接、能够接收。</p>
-<p>解除配对后，那台设备就不能再连接。删除 App 会把它的全部数据从这台设备上移除；你收到的文件留在「下载」里，直到你自己删除。</p>
+<h3>只留在你设备上的</h3>
+<p>Drift 只在本机保存：自己的身份证书、你配对过的设备列表、设置，以及宠物的养成进度（名字、等级和零食之类的计数；从不包含文件名或剪切板内容）。你把宠物送到自己的另一台设备时，它的进度随它搬到那台设备。</p>
+<p>「最近收发」默认只保存在内存里；打开「在本机保留收发记录」后，也只保存简短预览。收到的剪切板内容放进剪切板，Drift 不会把它写入存储。密码管理器或系统标记为隐藏、敏感的内容（如密码）一律不发送。</p>
+<h3>iPhone、iPad 和 Mac</h3>
+<ul>
+<li>iPhone 和 iPad 上的剪切板：Drift 只在打开时读取，并且只在剪切板有新内容时（打开了「打开 Drift 时发送新复制的内容」）或你点「粘贴」按钮时读取。从不在后台读取。</li>
+<li>Mac 上的剪切板：剪切板同步打开时，Drift 会检查剪切板里新的文字或图片，并发给你配对过的设备。</li>
+<li>收到的文件保存在「文件」App 的「我的 iPhone（或 iPad）› Drift」，在 Mac 上保存在「下载 › Drift」。</li>
+<li>权限：本地网络，用于找到并连接你的设备；通知（可选），告诉你收到了东西，通知里从不显示剪切板原文；在 Mac 上，访问「下载」文件夹和你为文件夹同步选择的文件夹。</li>
+<li>购买：Drift Pro 通过 Apple 购买，付款由 Apple 处理；Drift 只知道 Pro 是否已解锁，看不到你的任何付款信息。</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Drift 只在 App 打开时、或你点「发送剪切板」时读取剪切板。</li>
+<li>收到的文件保存在「下载」里的 Drift 文件夹。</li>
+<li>权限：网络与 Wi-Fi 组播权限只用于在局域网里发现你的设备并与之通信；通知用于告诉你收发情况；前台服务让 Drift 在后台也保持连接、能够接收。</li>
+</ul>
+<h3>你可以做的</h3>
+<p>解除配对后，那台设备就不能再连接。删除 App 会把它的全部数据从那台设备上移除；你收到的文件留在原来保存的位置，直到你自己删除。</p>
+<p>本政策如有变更，新版本会发布在本页并更新生效日期。</p>
 <p>如有疑问：<a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
 </section>
 
 <section id="zh-hant" lang="zh-Hant">
 <h2>隱私權政策 · 繁體中文</h2>
-<p>Drift 在同一區域網路內你自己的裝置之間傳送檔案和剪貼簿。它不收集、不傳輸、也不分享任何個人資料，開發者和任何其他人都拿不到。沒有帳號，沒有統計分析，沒有廣告，也沒有伺服器：你傳送的任何內容開發者都收不到。</p>
-<p>你傳送的檔案或剪貼簿內容，經區域網路直接從你的一台裝置送到你親自配對過的另一台裝置。每條連線都以 TLS 加密，雙方互相驗證憑證。不經過網際網路，也不經過任何第三方服務。</p>
+<p class="muted">生效日期：2026-11-23</p>
+<p>Drift 在同一個區域網路內，於你自己的裝置之間傳送檔案和剪貼簿內容。它不會收集、傳輸或分享任何個人資料，開發者和任何其他人都拿不到。沒有帳號，沒有統計分析，沒有廣告，也沒有伺服器：你傳送的任何內容，開發者都收不到。</p>
+<h3>內容如何傳送</h3>
+<p>你傳送的檔案、剪貼簿內容或寵物，會經由區域網路，直接從你的一台裝置送到你親自配對過的另一台裝置。每條連線都以 TLS 加密，雙方會互相驗證憑證。不經過網際網路，也不經過任何第三方服務。</p>
 <p>為了讓你的裝置互相找到，Drift 會在區域網路中以裝置名稱廣播自己。只有你配對過的裝置才能連線、收發內容。</p>
-<p>在 Android 上，Drift 只在 App 開啟時、或你點選「傳送剪貼簿」時讀取剪貼簿。系統標記為敏感的內容（例如密碼）不會送出。收到的剪貼簿內容會放進本機剪貼簿，Drift 不會將它寫入儲存空間。「最近」清單只保存在記憶體中，只顯示簡短預覽，從不保存剪貼簿原文。</p>
-<p>收到的檔案儲存在本機「下載」中的 Drift 資料夾。Drift 也會在本機保存自己的身分憑證、你配對過的裝置清單、設定和寵物的養成進度，這些都只在這台裝置上。</p>
-<p>權限說明：網路與 Wi-Fi 多點傳送權限只用於在區域網路中尋找你的裝置並與之通訊；通知用於告知你收發情況；前景服務讓 Drift 在背景也保持連線、能夠接收。</p>
-<p>解除配對後，那台裝置就無法再連線。刪除 App 會將它的所有資料從這台裝置上移除；你收到的檔案會留在「下載」中，直到你自行刪除。</p>
+<h3>只留在你裝置上的資料</h3>
+<p>Drift 只在本機儲存：自己的身分憑證、你配對過的裝置清單、設定，以及寵物的養成進度（名字、等級和零食之類的計數；從不包含檔案名稱或剪貼簿內容）。你把寵物送到自己的另一台裝置時，牠的進度會跟著搬到那台裝置。</p>
+<p>最近的收發清單預設只保存在記憶體中；開啟「在本機保留收發記錄」後，也只會保存簡短預覽。收到的剪貼簿內容會放進剪貼簿，Drift 不會將它寫入儲存空間。密碼管理工具或系統標記為隱藏、敏感的內容（例如密碼）一律不會傳送。</p>
+<h3>iPhone、iPad 和 Mac</h3>
+<ul>
+<li>iPhone 和 iPad 上的剪貼簿：Drift 只在開啟時讀取，而且只在剪貼簿有新內容時（已開啟「開啟 Drift 時傳送新拷貝的內容」）或你點選「貼上」按鈕時讀取。從不在背景讀取。</li>
+<li>Mac 上的剪貼簿：剪貼簿同步開啟時，Drift 會檢查剪貼簿裡新的文字或圖片，並傳送到你配對過的裝置。</li>
+<li>收到的檔案儲存在「檔案」App 的「我的 iPhone（或 iPad）› Drift」，在 Mac 上則儲存在「下載項目 › Drift」。</li>
+<li>權限：區域網路，用於尋找並連線到你的裝置；通知（選用），告訴你收到了東西，通知中從不顯示剪貼簿原文；在 Mac 上，取用「下載項目」資料夾和你為資料夾同步選擇的資料夾。</li>
+<li>購買：Drift Pro 透過 Apple 購買，付款由 Apple 處理；Drift 只知道 Pro 是否已解鎖，看不到你的任何付款資訊。</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Drift 只在 App 開啟時，或你點選「發送剪貼簿」時讀取剪貼簿。</li>
+<li>收到的檔案儲存在「下載」中的 Drift 資料夾。</li>
+<li>權限：網路與 Wi-Fi 多點傳送權限只用於在區域網路中尋找你的裝置並與之通訊；通知用於告知你收發情況；前景服務讓 Drift 在背景也保持連線、能夠接收。</li>
+</ul>
+<h3>你可以做的事</h3>
+<p>解除配對後，那台裝置就無法再連線。刪除 App 會將它的所有資料從那台裝置上移除；你收到的檔案會留在原本儲存的位置，直到你自行刪除。</p>
+<p>本政策如有變更，新版本會發布在本頁，並更新生效日期。</p>
 <p>如有疑問：<a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
+</section>
+
+<section id="ja" lang="ja">
+<h2>プライバシーポリシー · 日本語</h2>
+<p class="muted">施行日：2026-11-23</p>
+<p>Driftは、同じローカルネットワーク上にあるご自分のデバイス同士で、ファイルやクリップボードの内容をやり取りします。個人データを収集・送信したり、開発者やほかの誰かと共有したりすることは一切ありません。アカウントも、アクセス解析も、広告も、サーバーもありません。あなたが送ったものが開発者に届くことはありません。</p>
+<h3>送った内容の届き方</h3>
+<p>ファイル、クリップボードの内容、ペットを送ると、ローカルネットワークを通じて、あなたのデバイスから、あなた自身がペアリングした別のデバイスへ直接届きます。すべての接続はTLSで暗号化され、双方が互いの証明書を確認します。インターネットやサードパーティのサービスを経由することはありません。</p>
+<p>デバイス同士が互いを見つけられるように、Driftはデバイス名を使ってローカルネットワーク上で自身の存在を知らせます。接続して内容をやり取りできるのは、ペアリングしたデバイスだけです。</p>
+<h3>デバイスに残るもの</h3>
+<p>Driftがそのデバイスにだけ保存するのは、Drift自身のID証明書、ペアリングしたデバイスの一覧、設定、ペットの育成状況（名前、レベル、おやつなどのカウント。ファイル名やクリップボードの内容は含みません）です。ペットを自分の別のデバイスに送ると、育成状況もそのデバイスに移ります。</p>
+<p>最近の送受信の一覧は、「このデバイスに送受信履歴を保存」をオンにしない限りメモリ上にのみ保持され、オンにした場合も短いプレビューしか保存されません。受信したクリップボードの内容はクリップボードに置かれるだけで、Driftがストレージに書き込むことはありません。パスワードなど、パスワード管理アプリやシステムが非表示または機密としてマークした内容は、決して送信されません。</p>
+<h3>iPhone、iPad、Mac</h3>
+<ul>
+<li>iPhoneとiPadのクリップボード：Driftがクリップボードを読み取るのは、アプリを開いているあいだだけです。しかも、クリップボードに新しい内容があるとき（「Driftを開いたときに新しいコピーを送信」がオンの場合）か、「ペースト」ボタンをタップしたときに限られます。バックグラウンドで読み取ることはありません。</li>
+<li>Macのクリップボード：クリップボード同期がオンのあいだ、Driftはクリップボードに新しいテキストや画像がないかを確認し、ペアリングしたデバイスに送信します。</li>
+<li>受信したファイルは、“ファイル”Appの「このiPhone内」（または「このiPad内」）›「Drift」に、Macでは「ダウンロード」›「Drift」に保存されます。</li>
+<li>アクセス許可：ローカルネットワーク（デバイスを見つけて接続するため）。通知（任意。何かが届いたことを知らせるためのもので、クリップボードのテキストは表示しません）。Macでは、「ダウンロード」フォルダと、「フォルダ同期」用に選んだフォルダへのアクセス。</li>
+<li>購入：Drift ProはAppleを通じて購入します。支払いはAppleが処理し、DriftにわかるのはProのロックが解除されているかどうかだけで、支払い情報を見ることはありません。</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Driftがクリップボードを読み取るのは、アプリを開いているあいだか、「クリップボードを送信」をタップしたときだけです。</li>
+<li>受信したファイルは、「ダウンロード」内のDriftフォルダに保存されます。</li>
+<li>アクセス許可：ネットワークとWi-Fiマルチキャストへのアクセスは、ローカルネットワーク上でデバイスを見つけて通信するためだけに使います。通知は送受信の状況を知らせます。フォアグラウンドサービスにより、Driftはバックグラウンドにあるあいだも接続を保ち、受信できます。</li>
+</ul>
+<h3>ご自身でできること</h3>
+<p>ペアリングを解除したデバイスは、接続できなくなります。アプリを削除すると、そのデバイスからDriftのすべてのデータが削除されます。受信したファイルは、削除するまで保存先に残ります。</p>
+<p>本ポリシーを変更する場合は、新しい施行日とともに、このページで新しい版を公開します。</p>
+<p>お問い合わせ：<a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
+</section>
+
+<section id="ko" lang="ko">
+<h2>개인정보 처리방침 · 한국어</h2>
+<p class="muted">시행일: 2026-11-23</p>
+<p>Drift는 같은 로컬 네트워크에 있는 내 기기끼리 파일과 클립보드 내용을 주고받아요. 어떠한 개인정보도 수집하거나 전송하지 않으며, 개발자나 다른 누구와도 공유하지 않아요. 계정도, 분석 도구도, 광고도, 서버도 없어요. 보내는 내용은 개발자에게 절대 전달되지 않아요.</p>
+<h3>내용이 전달되는 방식</h3>
+<p>파일, 클립보드 내용 또는 펫을 보내면, 로컬 네트워크를 통해 내 기기에서 직접 페어링한 다른 기기로 바로 전달돼요. 모든 연결은 TLS로 암호화되고, 양쪽이 서로의 인증서를 확인해요. 인터넷이나 어떤 제3자 서비스도 거치지 않아요.</p>
+<p>기기끼리 서로 찾을 수 있도록 Drift는 로컬 네트워크에 기기 이름으로 자신을 알려요. 페어링한 기기만 연결해서 내용을 주고받을 수 있어요.</p>
+<h3>기기에만 남는 것</h3>
+<p>Drift는 다음 항목을 해당 기기에만 저장해요: 자체 신원 인증서, 페어링한 기기 목록, 설정, 그리고 펫의 성장 기록(이름, 레벨, 간식 같은 횟수 기록. 파일 이름이나 클립보드 내용은 절대 포함되지 않아요). 펫을 내 다른 기기로 보내면 성장 기록도 그 기기로 옮겨 가요.</p>
+<p>최근 송수신 목록은 ‘이 기기에 송수신 기록 보관’ 옵션을 켜지 않는 한 메모리에만 보관되며, 켠 경우에도 짧은 미리보기만 남아요. 받은 클립보드 내용은 클립보드에 놓일 뿐, Drift가 저장 공간에 기록하지 않아요. 비밀번호처럼 암호 관리 앱이나 시스템이 숨김 또는 민감한 정보로 표시한 내용은 절대 보내지 않아요.</p>
+<h3>iPhone, iPad 및 Mac</h3>
+<ul>
+<li>iPhone 및 iPad의 클립보드: Drift는 앱이 열려 있는 동안에만, 그리고 클립보드에 새 내용이 있을 때(‘Drift를 열 때 새로 복사한 내용 보내기’ 옵션이 켜져 있는 경우) 또는 ‘붙여넣기’ 버튼을 탭할 때만 클립보드를 읽어요. 백그라운드에서는 절대 읽지 않아요.</li>
+<li>Mac의 클립보드: 클립보드 동기화가 켜져 있는 동안 Drift는 클립보드에 새 텍스트나 이미지가 있는지 확인하고, 페어링한 기기로 보내요.</li>
+<li>받은 파일은 파일 앱의 나의 iPhone(또는 나의 iPad) › Drift에, Mac에서는 다운로드 › Drift에 저장돼요.</li>
+<li>권한: 로컬 네트워크(기기를 찾고 연결하기 위해). 알림(선택 사항, 무언가 도착했을 때 알려 주기 위해. 알림에 클립보드 텍스트는 표시되지 않아요). Mac에서는 다운로드 폴더와 ‘폴더 동기화’에 사용할 폴더에 대한 접근.</li>
+<li>구입: Drift Pro는 Apple을 통해 구입해요. 결제는 Apple이 처리하며, Drift는 Pro가 잠금 해제되었는지만 알 수 있고 결제 정보는 절대 볼 수 없어요.</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Drift는 앱이 열려 있는 동안이나 ‘클립보드 보내기’ 버튼을 탭할 때만 클립보드를 읽어요.</li>
+<li>받은 파일은 다운로드 안의 Drift 폴더에 저장돼요.</li>
+<li>권한: 네트워크 및 Wi-Fi 멀티캐스트 접근 권한은 로컬 네트워크에서 내 기기를 찾고 통신하는 데만 사용해요. 알림은 전송 상황을 알려 줘요. 포그라운드 서비스는 Drift가 백그라운드에 있을 때도 연결을 유지해 받을 수 있게 해 줘요.</li>
+</ul>
+<h3>사용자가 할 수 있는 것</h3>
+<p>기기의 페어링을 해제하면 그 기기는 더 이상 연결할 수 없어요. 앱을 삭제하면 해당 기기에서 앱의 모든 데이터가 지워져요. 받은 파일은 직접 삭제할 때까지 저장된 위치에 그대로 남아요.</p>
+<p>이 방침이 변경되면 새 시행일과 함께 새 버전을 이 페이지에 게시해요.</p>
+<p>문의: <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
+</section>
+
+<section id="de" lang="de">
+<h2>Datenschutzerklärung · Deutsch</h2>
+<p class="muted">Gültig ab 2026-11-23</p>
+<p>Drift überträgt Dateien und Inhalte der Zwischenablage zwischen deinen eigenen Geräten im selben lokalen Netzwerk. Die App sammelt, überträgt und teilt keinerlei personenbezogene Daten – weder mit dem Entwickler noch mit irgendjemand anderem. Es gibt kein Konto, keine Nutzungsanalyse, keine Werbung und keinen Server: Der Entwickler erhält nichts von dem, was du sendest.</p>
+<h3>Wie deine Inhalte übertragen werden</h3>
+<p>Wenn du eine Datei, Inhalte der Zwischenablage oder dein Haustier sendest, gelangen sie über dein lokales Netzwerk direkt von einem deiner Geräte zu einem anderen Gerät, das du selbst gekoppelt hast. Jede Verbindung ist mit TLS verschlüsselt, und beide Seiten prüfen gegenseitig ihre Zertifikate. Nichts läuft über das Internet oder über Dienste Dritter.</p>
+<p>Damit deine Geräte einander finden können, macht sich Drift im lokalen Netzwerk mit dem Gerätenamen bekannt. Nur Geräte, die du gekoppelt hast, können sich verbinden und Inhalte austauschen.</p>
+<h3>Was auf deinem Gerät bleibt</h3>
+<p>Drift speichert ausschließlich auf dem Gerät: sein eigenes Identitätszertifikat, die Liste der Geräte, die du gekoppelt hast, deine Einstellungen und den Fortschritt deines Haustiers (Name, Level und Zähler, etwa für Snacks – niemals Dateinamen oder Inhalte der Zwischenablage). Wenn du dein Haustier auf ein anderes deiner Geräte schickst, zieht sein Fortschritt mit auf dieses Gerät um.</p>
+<p>Die Liste der letzten Übertragungen wird nur im Arbeitsspeicher gehalten, es sei denn, du aktivierst „Übertragungsverlauf auf diesem Gerät behalten“; auch dann werden nur kurze Vorschauen gespeichert. Empfangene Inhalte der Zwischenablage landen in der Zwischenablage und werden von Drift nie in den Gerätespeicher geschrieben. Inhalte, die ein Passwortmanager oder das System als verborgen oder vertraulich markiert, etwa ein Passwort, werden nie gesendet.</p>
+<h3>iPhone, iPad und Mac</h3>
+<ul>
+<li>Zwischenablage auf iPhone und iPad: Drift liest die Zwischenablage nur, während die App geöffnet ist, und nur, wenn sie neue Inhalte enthält (sofern „Neu Kopiertes beim Öffnen von Drift senden“ aktiviert ist) oder wenn du auf die Taste „Einsetzen“ tippst. Nie im Hintergrund.</li>
+<li>Zwischenablage auf dem Mac: Solange die Synchronisierung der Zwischenablage aktiviert ist, prüft Drift die Zwischenablage auf neuen Text oder neue Bilder und sendet sie an deine gekoppelten Geräte.</li>
+<li>Empfangene Dateien werden in der App „Dateien“ unter „Auf meinem iPhone“ (bzw. „Auf meinem iPad“) › Drift gespeichert, auf dem Mac unter Downloads › Drift.</li>
+<li>Berechtigungen: Lokales Netzwerk, um deine Geräte zu finden und dich mit ihnen zu verbinden. Mitteilungen (optional), um dir zu melden, wenn etwas ankommt; sie zeigen nie den Text der Zwischenablage. Auf dem Mac: Zugriff auf den Ordner „Downloads“ und auf die Ordner, die du für „Ordner-Sync“ auswählst.</li>
+<li>Käufe: Drift Pro wird über Apple gekauft. Apple wickelt die Zahlung ab; Drift erfährt nur, ob Pro freigeschaltet ist, und sieht deine Zahlungsdaten nie.</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Drift liest die Zwischenablage nur, während die App geöffnet ist oder wenn du auf „Zwischenablage senden“ tippst.</li>
+<li>Empfangene Dateien werden im Ordner „Drift“ unter „Downloads“ gespeichert.</li>
+<li>Berechtigungen: Netzwerk- und Wi-Fi-Multicast-Zugriff werden nur verwendet, um deine Geräte im lokalen Netzwerk zu finden und mit ihnen zu kommunizieren. Benachrichtigungen informieren dich über Übertragungen. Ein Vordergrunddienst hält Drift verbunden, damit die App auch im Hintergrund empfangen kann.</li>
+</ul>
+<h3>Deine Möglichkeiten</h3>
+<p>Wenn du die Kopplung eines Geräts aufhebst, kann es sich nicht mehr verbinden. Wenn du die App löschst, werden alle ihre Daten von diesem Gerät entfernt; empfangene Dateien bleiben dort, wo sie gespeichert wurden, bis du sie löschst.</p>
+<p>Wenn sich diese Datenschutzerklärung ändert, wird die neue Fassung mit einem neuen Gültigkeitsdatum auf dieser Seite veröffentlicht.</p>
+<p>Fragen: <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
+</section>
+
+<section id="fr" lang="fr">
+<h2>Politique de confidentialité · Français</h2>
+<p class="muted">En vigueur à compter du 2026-11-23</p>
+<p>Drift transfère des fichiers et le contenu du presse-papiers entre vos propres appareils sur le même réseau local. L’app ne collecte, ne transmet et ne partage aucune donnée personnelle, ni avec le développeur ni avec qui que ce soit. Il n’y a ni compte, ni mesure d’audience, ni publicité, ni serveur : le développeur ne reçoit jamais rien de ce que vous envoyez.</p>
+<h3>Comment vos contenus circulent</h3>
+<p>Lorsque vous envoyez un fichier, du contenu du presse-papiers ou votre compagnon, il passe directement, via votre réseau local, de l’un de vos appareils à un autre appareil que vous avez jumelé vous-même. Chaque connexion est chiffrée avec TLS, et chaque côté vérifie le certificat de l’autre. Rien ne transite par Internet ni par un service tiers.</p>
+<p>Pour que vos appareils puissent se trouver, Drift s’annonce sur le réseau local avec le nom de l’appareil. Seuls les appareils que vous avez jumelés peuvent se connecter et échanger du contenu.</p>
+<h3>Ce qui reste sur votre appareil</h3>
+<p>Drift enregistre, uniquement sur l’appareil : son propre certificat d’identité, la liste des appareils que vous avez jumelés, vos réglages et la progression de votre compagnon (son nom, son niveau et des compteurs comme celui des friandises ; jamais de noms de fichiers ni de contenu du presse-papiers). Lorsque vous envoyez votre compagnon vers un autre de vos appareils, sa progression part avec lui sur cet appareil.</p>
+<p>La liste des transferts récents est conservée uniquement en mémoire, sauf si vous activez « Garder l’historique des transferts sur cet appareil » ; même dans ce cas, seuls de courts aperçus sont conservés. Le contenu du presse-papiers que vous recevez est placé dans le presse-papiers et n’est jamais écrit dans le stockage par Drift. Le contenu qu’un gestionnaire de mots de passe ou le système marque comme masqué ou sensible, comme un mot de passe, n’est jamais envoyé.</p>
+<h3>iPhone, iPad et Mac</h3>
+<ul>
+<li>Presse-papiers sur iPhone et iPad : Drift ne lit le presse-papiers que lorsque l’app est ouverte, et seulement lorsqu’il contient du nouveau contenu (si « Envoyer les nouvelles copies à l’ouverture de Drift » est activé) ou lorsque vous touchez le bouton « Coller ». Jamais en arrière-plan.</li>
+<li>Presse-papiers sur Mac : tant que la synchronisation du presse-papiers est activée, Drift vérifie si le presse-papiers contient du nouveau texte ou de nouvelles images et les envoie à vos appareils jumelés.</li>
+<li>Les fichiers reçus sont enregistrés dans l’app Fichiers, sous Sur mon iPhone (ou Sur mon iPad) › Drift, et sur Mac dans Téléchargements › Drift.</li>
+<li>Autorisations : Réseau local, pour trouver vos appareils et vous y connecter. Notifications (facultatives), pour vous prévenir quand quelque chose arrive ; elles n’affichent jamais le texte du presse-papiers. Sur Mac, accès au dossier Téléchargements et aux dossiers que vous choisissez pour « Synchronisation de dossiers ».</li>
+<li>Achats : Drift Pro s’achète via Apple. Apple gère le paiement ; Drift sait seulement si Pro est déverrouillé et ne voit jamais vos informations de paiement.</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Drift ne lit le presse-papiers que lorsque l’app est ouverte ou lorsque vous touchez « Envoyer le presse-papiers ».</li>
+<li>Les fichiers reçus sont enregistrés dans le dossier Drift, sous Téléchargements.</li>
+<li>Autorisations : l’accès au réseau et au multicast Wi-Fi sert uniquement à trouver vos appareils sur le réseau local et à communiquer avec eux. Les notifications vous informent des transferts. Un service de premier plan maintient Drift connecté pour qu’il puisse recevoir lorsqu’il est en arrière-plan.</li>
+</ul>
+<h3>Vos choix</h3>
+<p>Lorsque vous annulez le jumelage d’un appareil, il ne peut plus se connecter. Supprimer l’app efface toutes ses données de cet appareil ; les fichiers que vous avez reçus restent là où ils ont été enregistrés jusqu’à ce que vous les supprimiez.</p>
+<p>Si cette politique change, la nouvelle version sera publiée sur cette page avec une nouvelle date d’entrée en vigueur.</p>
+<p>Questions : <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
+</section>
+
+<section id="es" lang="es">
+<h2>Política de privacidad · Español</h2>
+<p class="muted">Vigente desde el 2026-11-23</p>
+<p>Drift transfiere archivos y el contenido del portapapeles entre tus propios dispositivos en la misma red local. No recopila, no transmite ni comparte ningún dato personal con el desarrollador ni con nadie más. No hay cuenta, ni análisis de uso, ni publicidad, ni servidor: el desarrollador nunca recibe nada de lo que envías.</p>
+<h3>Cómo viaja tu contenido</h3>
+<p>Cuando envías un archivo, contenido del portapapeles o tu mascota, va directamente, a través de tu red local, desde uno de tus dispositivos a otro dispositivo que enlazaste tú. Todas las conexiones se cifran con TLS, y cada lado verifica el certificado del otro. Nada pasa por internet ni por ningún servicio de terceros.</p>
+<p>Para que tus dispositivos puedan encontrarse, Drift se anuncia en la red local con el nombre del dispositivo. Solo los dispositivos que hayas enlazado pueden conectarse e intercambiar contenido.</p>
+<h3>Lo que se queda en tu dispositivo</h3>
+<p>Drift guarda, solo en el dispositivo: su propio certificado de identidad, la lista de dispositivos que enlazaste, tus ajustes y el progreso de tu mascota (su nombre, su nivel y contadores como el de golosinas; nunca nombres de archivo ni contenido del portapapeles). Cuando envías tu mascota a otro de tus dispositivos, su progreso se traslada a ese dispositivo.</p>
+<p>La lista de transferencias recientes se guarda solo en la memoria, salvo que actives “Guardar el historial de transferencias en este dispositivo”; incluso entonces, solo guarda vistas previas breves. El contenido del portapapeles que recibes se coloca en el portapapeles y Drift nunca lo escribe en el almacenamiento. El contenido que un gestor de contraseñas o el sistema marcan como oculto o confidencial, como una contraseña, nunca se envía.</p>
+<h3>iPhone, iPad y Mac</h3>
+<ul>
+<li>Portapapeles en el iPhone y el iPad: Drift lee el portapapeles solo mientras la app está abierta, y solo cuando el portapapeles tiene contenido nuevo (si “Enviar lo copiado al abrir Drift” está activado) o cuando tocas el botón “Pegar”. Nunca en segundo plano.</li>
+<li>Portapapeles en el Mac: mientras la sincronización del portapapeles está activada, Drift comprueba si hay texto o imágenes nuevos en el portapapeles y los envía a tus dispositivos enlazados.</li>
+<li>Los archivos recibidos se guardan en la app Archivos, en En mi iPhone (o En mi iPad) › Drift, y en el Mac, en Descargas › Drift.</li>
+<li>Permisos: Red local, para encontrar tus dispositivos y conectarse a ellos. Notificaciones (opcionales), para avisarte cuando llega algo; nunca muestran el texto del portapapeles. En el Mac, acceso a Descargas y a las carpetas que elijas para “Sincronización de carpetas”.</li>
+<li>Compras: Drift Pro se compra a través de Apple. Apple gestiona el pago; Drift solo sabe si Pro está desbloqueado y nunca ve tus datos de pago.</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Drift lee el portapapeles solo mientras la app está abierta o cuando tocas “Enviar portapapeles”.</li>
+<li>Los archivos recibidos se guardan en la carpeta Drift, dentro de Descargas.</li>
+<li>Permisos: el acceso a la red y a la multidifusión Wi-Fi se usa solo para encontrar tus dispositivos en la red local y comunicarse con ellos. Las notificaciones te informan de las transferencias. Un servicio en primer plano mantiene Drift conectado para que pueda recibir mientras está en segundo plano.</li>
+</ul>
+<h3>Tus opciones</h3>
+<p>Al desenlazar un dispositivo, este deja de poder conectarse. Al eliminar la app, se borran todos sus datos de ese dispositivo; los archivos que recibiste se quedan donde se guardaron hasta que los elimines.</p>
+<p>Si esta política cambia, la nueva versión se publicará en esta página con una nueva fecha de entrada en vigor.</p>
+<p>Preguntas: <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
+</section>
+
+<section id="pt-br" lang="pt-BR">
+<h2>Política de privacidade · Português (Brasil)</h2>
+<p class="muted">Em vigor a partir de 2026-11-23</p>
+<p>O Drift transfere arquivos e o conteúdo da área de transferência entre os seus próprios dispositivos na mesma rede local. Ele não coleta, não transmite nem compartilha nenhum dado pessoal com o desenvolvedor nem com qualquer outra pessoa. Não há conta, nem análise de uso, nem publicidade, nem servidor: o desenvolvedor nunca recebe nada do que você envia.</p>
+<h3>Como o seu conteúdo viaja</h3>
+<p>Quando você envia um arquivo, conteúdo da área de transferência ou o seu pet, ele vai diretamente, pela sua rede local, de um dos seus dispositivos para outro dispositivo que você mesmo emparelhou. Toda conexão é criptografada com TLS, e os dois lados verificam o certificado um do outro. Nada passa pela internet nem por qualquer serviço de terceiros.</p>
+<p>Para que os seus dispositivos se encontrem, o Drift se anuncia na rede local com o nome do dispositivo. Somente os dispositivos que você emparelhou podem se conectar e trocar conteúdo.</p>
+<h3>O que fica no seu dispositivo</h3>
+<p>O Drift armazena, apenas no dispositivo: o próprio certificado de identidade, a lista de dispositivos que você emparelhou, os seus ajustes e o progresso do seu pet (nome, nível e contadores, como o de petiscos; nunca nomes de arquivos nem conteúdo da área de transferência). Quando você envia o seu pet para outro dos seus dispositivos, o progresso dele vai junto para esse dispositivo.</p>
+<p>A lista de transferências recentes fica apenas na memória, a menos que você ative “Manter Histórico de Transferências Neste Dispositivo”; mesmo assim, ela guarda apenas prévias curtas. O conteúdo da área de transferência que você recebe é colocado na área de transferência e nunca é gravado no armazenamento pelo Drift. Conteúdo que um gerenciador de senhas ou o sistema marca como oculto ou confidencial, como uma senha, nunca é enviado.</p>
+<h3>iPhone, iPad e Mac</h3>
+<ul>
+<li>Área de transferência no iPhone e no iPad: o Drift lê a área de transferência somente enquanto está aberto, e somente quando ela tem conteúdo novo (se “Enviar Novas Cópias ao Abrir o Drift” estiver ativado) ou quando você toca no botão “Colar”. Nunca em segundo plano.</li>
+<li>Área de transferência no Mac: enquanto a sincronização da área de transferência estiver ativada, o Drift verifica se há textos ou imagens novos nela e os envia para os seus dispositivos emparelhados.</li>
+<li>Os arquivos recebidos são salvos no app Arquivos, em No Meu iPhone (ou No Meu iPad) › Drift, e no Mac, em Downloads › Drift.</li>
+<li>Permissões: Rede Local, para encontrar os seus dispositivos e se conectar a eles. Notificações (opcionais), para avisar quando algo chega; elas nunca mostram o texto da área de transferência. No Mac, acesso a Downloads e às pastas que você escolher para “Sincronização de Pastas”.</li>
+<li>Compras: o Drift Pro é comprado pela Apple. A Apple processa o pagamento; o Drift só fica sabendo se o Pro está desbloqueado e nunca vê os seus dados de pagamento.</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>O Drift lê a área de transferência somente enquanto o app está aberto ou quando você toca em “Enviar Área de Transferência”.</li>
+<li>Os arquivos recebidos são salvos na pasta Drift, dentro de Downloads.</li>
+<li>Permissões: o acesso à rede e ao multicast de Wi-Fi é usado apenas para encontrar os seus dispositivos na rede local e se comunicar com eles. As notificações avisam sobre as transferências. Um serviço em primeiro plano mantém o Drift conectado para que ele possa receber enquanto estiver em segundo plano.</li>
+</ul>
+<h3>Suas escolhas</h3>
+<p>Ao desemparelhar um dispositivo, ele deixa de poder se conectar. Apagar o app remove todos os dados dele desse dispositivo; os arquivos que você recebeu continuam onde foram salvos até que você os apague.</p>
+<p>Se esta política mudar, a nova versão será publicada nesta página com uma nova data de vigência.</p>
+<p>Dúvidas: <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
+</section>
+
+<section id="it" lang="it">
+<h2>Informativa sulla privacy · Italiano</h2>
+<p class="muted">In vigore dal 2026-11-23</p>
+<p>Drift trasferisce file e contenuti degli appunti tra i tuoi dispositivi sulla stessa rete locale. Non raccoglie, non trasmette e non condivide alcun dato personale, né con lo sviluppatore né con nessun altro. Non ci sono account, strumenti di analisi, pubblicità né server: lo sviluppatore non riceve mai nulla di ciò che invii.</p>
+<h3>Come viaggiano i tuoi contenuti</h3>
+<p>Quando invii un file, contenuti degli appunti o il tuo animaletto, questi passano direttamente, tramite la tua rete locale, da uno dei tuoi dispositivi a un altro dispositivo che hai abbinato tu. Ogni connessione è cifrata con TLS ed entrambe le parti verificano il certificato dell’altra. Nulla passa per internet o per servizi di terze parti.</p>
+<p>Per permettere ai tuoi dispositivi di trovarsi, Drift si annuncia sulla rete locale con il nome del dispositivo. Solo i dispositivi che hai abbinato possono connettersi e scambiare contenuti.</p>
+<h3>Cosa resta sul tuo dispositivo</h3>
+<p>Drift salva, solo sul dispositivo: il proprio certificato di identità, l’elenco dei dispositivi che hai abbinato, le tue impostazioni e i progressi del tuo animaletto (nome, livello e contatori come quello degli snack; mai nomi di file né contenuti degli appunti). Quando invii il tuo animaletto a un altro dei tuoi dispositivi, i suoi progressi si spostano su quel dispositivo.</p>
+<p>L’elenco dei trasferimenti recenti è conservato solo in memoria, a meno che tu non attivi “Conserva la cronologia su questo dispositivo”; anche in quel caso conserva solo brevi anteprime. I contenuti degli appunti che ricevi vengono messi negli appunti e Drift non li scrive mai nello spazio di archiviazione. I contenuti che un gestore di password o il sistema contrassegnano come nascosti o sensibili, come una password, non vengono mai inviati.</p>
+<h3>iPhone, iPad e Mac</h3>
+<ul>
+<li>Appunti su iPhone e iPad: Drift legge gli appunti solo mentre l’app è aperta, e solo quando negli appunti ci sono nuovi contenuti (se “Invia le nuove copie all’apertura di Drift” è attivo) o quando tocchi il pulsante “Incolla”. Mai in background.</li>
+<li>Appunti su Mac: finché la sincronizzazione degli appunti è attiva, Drift controlla se negli appunti ci sono nuovi testi o immagini e li invia ai tuoi dispositivi abbinati.</li>
+<li>I file ricevuti vengono salvati nell’app File, in Sul mio iPhone (o Sul mio iPad) › Drift, e su Mac in Download › Drift.</li>
+<li>Permessi: Rete locale, per trovare i tuoi dispositivi e connettersi a essi. Notifiche (facoltative), per avvisarti quando arriva qualcosa; non mostrano mai il testo degli appunti. Su Mac, accesso alla cartella Download e alle cartelle che scegli per “Sincronizzazione cartelle”.</li>
+<li>Acquisti: Drift Pro si acquista tramite Apple. Apple gestisce il pagamento; Drift sa solo se Pro è sbloccato e non vede mai i tuoi dati di pagamento.</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Drift legge gli appunti solo mentre l’app è aperta o quando tocchi “Invia appunti”.</li>
+<li>I file ricevuti vengono salvati nella cartella Drift all’interno di Download.</li>
+<li>Permessi: l’accesso alla rete e al multicast Wi-Fi è usato solo per trovare i tuoi dispositivi sulla rete locale e comunicare con essi. Le notifiche ti informano sui trasferimenti. Un servizio in primo piano mantiene Drift connesso, così può ricevere anche quando è in background.</li>
+</ul>
+<h3>Le tue scelte</h3>
+<p>Se annulli l’abbinamento di un dispositivo, questo non può più connettersi. Eliminando l’app, tutti i suoi dati vengono rimossi da quel dispositivo; i file che hai ricevuto restano dove sono stati salvati finché non li elimini.</p>
+<p>Se questa informativa cambia, la nuova versione sarà pubblicata su questa pagina con una nuova data di entrata in vigore.</p>
+<p>Domande: <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
+</section>
+
+<section id="ru" lang="ru">
+<h2>Политика конфиденциальности · Русский</h2>
+<p class="muted">Действует с 2026-11-23</p>
+<p>Drift передаёт файлы и содержимое буфера обмена между вашими собственными устройствами в одной локальной сети. Приложение не собирает и не передаёт никаких персональных данных и не делится ими ни с разработчиком, ни с кем-либо ещё. Нет ни аккаунта, ни аналитики, ни рекламы, ни сервера: разработчик никогда не получает ничего из того, что вы отправляете.</p>
+<h3>Как передаётся ваш контент</h3>
+<p>Когда вы отправляете файл, содержимое буфера обмена или своего питомца, они передаются по локальной сети напрямую с одного вашего устройства на другое — то, с которым вы сами создали пару. Каждое соединение шифруется с помощью TLS, и обе стороны проверяют сертификаты друг друга. Ничего не проходит через интернет или сторонние сервисы.</p>
+<p>Чтобы ваши устройства могли найти друг друга, Drift сообщает о себе в локальной сети под именем устройства. Подключаться и обмениваться контентом могут только устройства, с которыми вы создали пару.</p>
+<h3>Что остаётся на вашем устройстве</h3>
+<p>Drift хранит только на устройстве: собственный сертификат идентификации, список устройств, с которыми вы создали пару, ваши настройки и прогресс питомца (его имя, уровень и счётчики, например лакомств; никогда — имена файлов или содержимое буфера обмена). Когда вы отправляете питомца на другое своё устройство, его прогресс переносится на это устройство.</p>
+<p>Список недавних передач хранится только в памяти, если вы не включите «Хранить историю на этом устройстве»; но и тогда в нём сохраняются лишь краткие превью. Полученное содержимое буфера обмена помещается в буфер обмена, и Drift никогда не записывает его в хранилище. Содержимое, которое менеджер паролей или система помечает как скрытое или конфиденциальное, например пароль, никогда не отправляется.</p>
+<h3>iPhone, iPad и Mac</h3>
+<ul>
+<li>Буфер обмена на iPhone и iPad: Drift читает буфер обмена, только пока приложение открыто, и только когда в буфере есть новое содержимое (если включено «Отправлять новое скопированное при открытии Drift») или когда вы нажимаете кнопку «Вставить». Никогда в фоновом режиме.</li>
+<li>Буфер обмена на Mac: пока включена синхронизация буфера обмена, Drift проверяет, нет ли в нём нового текста или изображений, и отправляет их на устройства, с которыми создана пара.</li>
+<li>Полученные файлы сохраняются в приложении «Файлы» в разделе «На iPhone» (или «На iPad») › Drift, а на Mac — в папке «Загрузки» › Drift.</li>
+<li>Разрешения: «Локальная сеть» — чтобы находить ваши устройства и подключаться к ним. «Уведомления» (по желанию) — чтобы сообщать, когда что-то пришло; текст из буфера обмена в них никогда не показывается. На Mac — доступ к папке «Загрузки» и к папкам, которые вы выберете для функции «Синхронизация папок».</li>
+<li>Покупки: Drift Pro покупается через Apple. Оплату обрабатывает Apple; Drift узнаёт только, разблокирован ли Pro, и никогда не видит ваших платёжных данных.</li>
+</ul>
+<h3>Android</h3>
+<ul>
+<li>Drift читает буфер обмена, только пока приложение открыто или когда вы нажимаете «Отправить буфер обмена».</li>
+<li>Полученные файлы сохраняются в папке Drift в разделе «Загрузки».</li>
+<li>Разрешения: доступ к сети и многоадресной рассылке Wi-Fi используется только для того, чтобы находить ваши устройства в локальной сети и обмениваться с ними данными. Уведомления сообщают о передачах. Служба переднего плана поддерживает подключение Drift, чтобы приложение могло принимать данные, находясь в фоновом режиме.</li>
+</ul>
+<h3>Ваш выбор</h3>
+<p>Если разорвать пару с устройством, оно больше не сможет подключаться. При удалении приложения все его данные удаляются с этого устройства; полученные файлы остаются там, куда были сохранены, пока вы их не удалите.</p>
+<p>Если эта политика изменится, новая версия будет опубликована на этой странице с новой датой вступления в силу.</p>
+<p>Вопросы: <a href="mailto:2649643013@qq.com">2649643013@qq.com</a></p>
 </section>
 </main>
 </body>
